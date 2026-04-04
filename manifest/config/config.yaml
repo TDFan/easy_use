@@ -12,4 +12,8 @@ logger:
 # https://goframe.org/docs/core/gdb-config-file
 database:
   default:
-    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    link: "mysql:mine:PkTWbSr7RSFXs8rK@tcp(10.42.0.49:3306)/mine"
+
+jwt:
+  secret: "your-256-bit-secret-key-change-in-production"
+  expire: 21600  # 6小时，单位秒

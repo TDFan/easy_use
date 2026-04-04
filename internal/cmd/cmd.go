@@ -2,12 +2,29 @@ package cmd
 
 import (
 	"context"
+	"easyuse/internal/controller/dept"
+	"easyuse/internal/controller/log"
+	"easyuse/internal/controller/role"
+	"easyuse/internal/controller/user"
 
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/net/ghttp"
 	"github.com/gogf/gf/v2/os/gcmd"
+)
 
-	"easyuse/internal/controller/hello"
+const (
+	MySwaggerUITemplate = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>openAPI UI</title>
+  </head>
+  <body>
+    <div id="openapi-ui-container" spec-url="{SwaggerUIDocUrl}" theme="light"></div>
+    <script src="https://cdn.jsdelivr.net/npm/openapi-ui-dist@latest/lib/openapi-ui.umd.js"></script>
+  </body>
+</html>
+`
 )
 
 var (
@@ -20,9 +37,14 @@ var (
 			s.Group("/", func(group *ghttp.RouterGroup) {
 				group.Middleware(ghttp.MiddlewareHandlerResponse)
 				group.Bind(
-					hello.NewV1(),
+					//hello.NewV1(),
+					user.NewV1(),
+					dept.NewV1(),
+					log.NewV1(),
+					role.NewV1(),
 				)
 			})
+			s.SetSwaggerUITemplate(MySwaggerUITemplate)
 			s.Run()
 			return nil
 		},

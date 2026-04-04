@@ -4,7 +4,8 @@
 gfcli:
   gen:
     dao:
-      - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      - link: "mysql:mine:PkTWbSr7RSFXs8rK@tcp(10.42.0.49:3306)/mine"
+        tables: "t_sys_oper_log"
         descriptionTag: true
 
   docker:
